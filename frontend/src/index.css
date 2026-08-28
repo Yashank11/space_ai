@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+h1, h2, h3, h4, h5, h6, .font-heading {
+  font-family: 'Chakra Petch', sans-serif;
+}
+
+/* Glassmorphism Panel styles */
+.glass-panel {
+  background: rgba(10, 15, 30, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 240, 255, 0.15);
+}
+
+.glass-panel-alert {
+  background: rgba(30, 10, 18, 0.80);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 46, 99, 0.35);
+}
+
+.glass-panel-warning {
+  background: rgba(30, 22, 10, 0.80);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 159, 28, 0.35);
+}
+
+/* Custom Cyber Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(5, 8, 17, 0.9);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.6);
+}
