@@ -1,34 +1,38 @@
 /** @type {import('tailwindcss').Config} */
+const v = (name) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        space: {
-          bg: "#050811",
-          card: "rgba(13, 19, 36, 0.75)",
-          border: "rgba(0, 240, 255, 0.15)",
-          cyan: "#00F0FF",
-          alert: "#FF2E63",
-          warning: "#FF9F1C",
-          success: "#00E676",
-          accent: "#7928CA"
-        }
+        paper: v('paper'),
+        panel: v('panel'),
+        ink: v('ink'),
+        ink2: v('ink2'),
+        mute: v('mute'),
+        rule: v('rule'),
+        cobalt: v('cobalt'),
+        risk: v('risk'),
+        caution: v('caution'),
+        nominal: v('nominal'),
+        sky: v('sky'),
       },
-      animation: {
-        'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'glow': 'glow 2s ease-in-out infinite alternate',
+      fontFamily: {
+        sans: ['Archivo', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       keyframes: {
-        glow: {
-          '0%': { boxShadow: '0 0 5px #00F0FF, 0 0 10px #00F0FF' },
-          '100%': { boxShadow: '0 0 20px #00F0FF, 0 0 30px #00F0FF' },
-        }
-      }
+        blink: { '0%,100%': { opacity: 1 }, '50%': { opacity: 0.25 } },
+        rise: { from: { opacity: 0, transform: 'translateY(6px)' }, to: { opacity: 1, transform: 'none' } },
+        sweep: { from: { transform: 'rotate(0deg)' }, to: { transform: 'rotate(360deg)' } },
+      },
+      animation: {
+        blink: 'blink 1.2s steps(2, start) infinite',
+        rise: 'rise .45s cubic-bezier(.2,.7,.2,1) both',
+        sweep: 'sweep 4s linear infinite',
+      },
     },
   },
   plugins: [],
-}
+};
